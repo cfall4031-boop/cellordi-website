@@ -14,6 +14,7 @@ import ContactPage from "./app/components/ContactPage.tsx";
 import DechargePage from "./app/components/DechargePage.tsx";
 import AvisPage from "./app/components/AvisPage.tsx";
 import FAQPage from "./app/components/FAQPage.tsx";
+import { RepADomicile } from "./app/components/RepADomicile.tsx";
 import { ScrollRestoration } from "./app/components/ScrollRestoration.tsx";
 import "./styles/index.css";
 
@@ -30,6 +31,7 @@ function AnimatedRoutes() {
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/blog" element={<BlogListing />} />
         <Route path="/blog/:slug" element={<BlogArticle />} />
+        <Route path="/reparation-a-domicile" element={<RepADomicile />} />
         <Route path="/mon-cell-care" element={<PortailCellCare />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/*" element={<Admin />} />

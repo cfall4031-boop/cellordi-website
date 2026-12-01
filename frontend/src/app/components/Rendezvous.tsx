@@ -128,6 +128,12 @@ export function Rendezvous() {
       setErreur(lang === "fr" ? "Veuillez sélectionner une date." : "Please select a date.");
       return;
     }
+    if (absenceInfo) {
+      setErreur(lang === "fr"
+        ? "Cette date n'est pas disponible. Veuillez choisir une autre date."
+        : "This date is not available. Please choose another date.");
+      return;
+    }
     if (slots.length > 0 && !selHeure) {
       setErreur(lang === "fr" ? "Veuillez sélectionner un créneau." : "Please select a time slot.");
       return;
@@ -461,8 +467,8 @@ export function Rendezvous() {
                           key={ds}
                           type="button"
                           disabled={disabled}
-                          onClick={() => !disabled && setSelDate(ds)}
-                          title={absDay ? (lang === "fr" ? "Absent ce jour" : "Unavailable") : undefined}
+                          onClick={() => !disabled && !absDay && setSelDate(ds)}
+                          title={absDay ? (lang === "fr" ? "Absent ce jour — indisponible" : "Unavailable") : undefined}
                           style={{
                             background: isSelected
                               ? (absDay ? "rgba(255,77,77,0.35)" : GREEN)
@@ -490,7 +496,7 @@ export function Rendezvous() {
                             fontFamily: FONT_BODY,
                             fontSize: "0.83rem",
                             fontWeight: isSelected ? 700 : 400,
-                            cursor: disabled ? "not-allowed" : "pointer",
+                            cursor: disabled || absDay ? "not-allowed" : "pointer",
                             textAlign: "center",
                             transition: "all 0.1s",
                             textDecoration: absDay ? "line-through" : "none",
