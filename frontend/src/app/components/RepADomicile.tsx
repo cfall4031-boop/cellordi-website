@@ -1,30 +1,57 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageWrapper } from "./PageWrapper";
-import { NAVY, NAVY_MID, GREEN, GREEN_GLOW, WHITE, GRAY, GRAY_DIM, FONT_DISPLAY, FONT_BODY, btn } from "../tokens";
+import { messagesApi } from "../../api";
+import { GREEN, GREEN_GLOW, NAVY, FONT_DISPLAY, FONT_BODY, btn } from "../tokens";
 
 const TEL = "5142375792";
 const TEL_DISPLAY = "(514) 237-5792";
 const TEL_HREF = `tel:${TEL}`;
 
-const VILLES = [
-  "Sainte-Catherine","La Prairie","Candiac","Delson","Châteauguay",
-  "Saint-Constant","Sainte-Martine","Mercier","Beauharnois","Saint-Isidore",
-  "Saint-Rémi","Saint-Mathieu","Brossard","Saint-Lambert","Greenfield Park",
-  "Longueuil","Saint-Hubert",
-];
+// Remplacer par la vraie valeur Google Ads avant la mise en ligne
+const GTAG_CONVERSION_ID = "AW-XXXXXXXXX/XXXXXXXXXXX";
 
-// Enregistre un clic d'appel dans GA4 / Google Ads si gtag est chargé
+// Thème clair — local à cette page uniquement
+const L_BG     = "#ffffff";
+const L_BG_ALT = "#f4f5f8";
+const L_TEXT   = "#0c0c12";
+const L_BODY   = "#4a4a5a";
+const L_DIM    = "#8a8a9a";
+const L_BORDER = "rgba(0,0,0,0.08)";
+const L_CARD   = "#ffffff";
+
 function trackCall() {
   const g = (window as any).gtag;
   if (typeof g === "function") {
-    g("event", "phone_call_click", {
-      event_category: "engagement",
-      event_label: "reparation_a_domicile",
-      // Pour une conversion Google Ads, décommentez et remplacez :
-      // send_to: "AW-XXXXXXXXX/XXXXXXXXXXXXXXXXXX",
-    });
+    g("event", "conversion", { send_to: GTAG_CONVERSION_ID });
   }
 }
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "CeLL&Ordi — Service à domicile",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "5050 QC-132 #203",
+    "addressLocality": "Sainte-Catherine",
+    "addressRegion": "QC",
+    "postalCode": "J5C 1L4",
+    "addressCountry": "CA",
+  },
+  "telephone": "+15142375792",
+  "url": "https://cellordi.ca/reparation-a-domicile",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "11:00", "closes": "19:00" },
+  ],
+  "areaServed": [
+    "Sainte-Catherine","Saint-Constant","Delson","Candiac","La Prairie",
+    "Saint-Mathieu","Saint-Philippe","Châteauguay","Saint-Isidore","Saint-Rémi",
+    "Brossard","Saint-Lambert","Mercier","Saint-Hubert","Léry",
+    "Saint-Jacques-le-Mineur","Saint-Jean-sur-Richelieu",
+  ],
+};
 
 const PhoneIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -33,191 +60,277 @@ const PhoneIcon = () => (
 );
 
 const CheckIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={GREEN} strokeWidth="2.5" strokeLinecap="round">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={GREEN} strokeWidth="2.5" strokeLinecap="round">
     <polyline points="20 6 9 17 4 12"/>
   </svg>
 );
 
-function FaqItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
+/* H avec cadre téléphone + écran fissuré superposé */
+const PhoneH = () => (
+  <span style={{ position: "relative", display: "inline-block" }}>
+    H
+    <svg
+      aria-hidden
+      style={{
+        position: "absolute",
+        left: "-12%", top: "-18%",
+        width: "124%", height: "136%",
+        pointerEvents: "none", overflow: "visible",
+      }}
+      viewBox="0 0 88 120"
+    >
+      {/* Cadre du téléphone */}
+      <rect x="1.5" y="1.5" width="85" height="117" rx="13"
+        fill="none" stroke="#0a0a0a" strokeWidth="4"/>
+      {/* Caméra (pill) */}
+      <rect x="27" y="7" width="34" height="8" rx="4" fill="#0a0a0a"/>
+      {/* Barre home */}
+      <rect x="30" y="108" width="28" height="4" rx="2" fill="#0a0a0a"/>
+
+      {/* Fissures — impact sur le crossbar du H, légèrement à gauche */}
+      <g stroke="#E8E8E8" strokeLinecap="round" fill="none">
+        {/* Lignes primaires depuis (34, 60) */}
+        <line x1="34" y1="60" x2="6"  y2="24" strokeWidth="4.5"/>
+        <line x1="34" y1="60" x2="24" y2="6"  strokeWidth="4"/>
+        <line x1="34" y1="60" x2="62" y2="10" strokeWidth="4"/>
+        <line x1="34" y1="60" x2="84" y2="40" strokeWidth="3.5"/>
+        <line x1="34" y1="60" x2="84" y2="78" strokeWidth="3.5"/>
+        <line x1="34" y1="60" x2="62" y2="108" strokeWidth="4"/>
+        <line x1="34" y1="60" x2="24" y2="112" strokeWidth="4"/>
+        <line x1="34" y1="60" x2="4"  y2="88" strokeWidth="4"/>
+        {/* Branches secondaires */}
+        <line x1="52" y1="28" x2="68" y2="12" strokeWidth="2.8"/>
+        <line x1="52" y1="28" x2="68" y2="38" strokeWidth="2.2"/>
+        <line x1="70" y1="58" x2="86" y2="58" strokeWidth="2.2"/>
+        <line x1="52" y1="90" x2="68" y2="106" strokeWidth="2.8"/>
+        <line x1="52" y1="90" x2="66" y2="82" strokeWidth="2.2"/>
+        <line x1="14" y1="38" x2="4"  y2="50" strokeWidth="2.2"/>
+        <line x1="14" y1="80" x2="4"  y2="68" strokeWidth="2.2"/>
+        {/* Micro-éclats autour du point d'impact */}
+        <line x1="34" y1="60" x2="40" y2="54" strokeWidth="2.5"/>
+        <line x1="34" y1="60" x2="40" y2="66" strokeWidth="2.5"/>
+        <line x1="34" y1="60" x2="28" y2="54" strokeWidth="2.5"/>
+        <line x1="34" y1="60" x2="28" y2="66" strokeWidth="2.5"/>
+      </g>
+      {/* Point d'impact */}
+      <circle cx="34" cy="60" r="4.5" fill="#E8E8E8" opacity="0.95"/>
+    </svg>
+  </span>
+);
+
+function renderCrackedTitle(title: string) {
+  const chezIdx = title.toLowerCase().indexOf("chez");
+  if (chezIdx < 0) return <>{title}</>;
+  // chezIdx+0 = "c", chezIdx+1 = "h" → PhoneH, chezIdx+2 = "ez..."
   return (
-    <div style={{
-      borderBottom: "1px solid rgba(255,255,255,0.07)",
-      padding: "1.1rem 0",
-    }}>
-      <button
-        onClick={() => setOpen(o => !o)}
-        style={{
-          width: "100%", textAlign: "left", background: "none", border: "none",
-          cursor: "pointer", display: "flex", justifyContent: "space-between",
-          alignItems: "center", gap: "1rem",
-          fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: "1rem",
-          color: WHITE, padding: 0,
-        }}
-      >
-        {q}
-        <span style={{ color: GREEN, fontSize: "1.4rem", lineHeight: 1, flexShrink: 0, transform: open ? "rotate(45deg)" : "none", transition: "transform 0.2s" }}>+</span>
-      </button>
-      {open && (
-        <p style={{ fontFamily: FONT_BODY, fontSize: "0.93rem", color: GRAY, margin: "0.75rem 0 0", lineHeight: 1.65 }}>
-          {a}
-        </p>
-      )}
-    </div>
+    <>
+      {title.slice(0, chezIdx + 1)}
+      <PhoneH />
+      {title.slice(chezIdx + 2)}
+    </>
   );
 }
 
 export function RepADomicile() {
-  const [hov, setHov] = useState(false);
+  const { t } = useTranslation();
+
+  const [hovCall, setHovCall] = useState(false);
+  const [hovCb, setHovCb] = useState(false);
+
+  const [cbPrenom, setCbPrenom]     = useState("");
+  const [cbPhone, setCbPhone]       = useState("");
+  const [cbProbleme, setCbProbleme] = useState("");
+  const [cbLoading, setCbLoading]   = useState(false);
+  const [cbSent, setCbSent]         = useState(false);
+  const [cbError, setCbError]       = useState("");
+
+  const handleCallback = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCbError("");
+    if (!cbPrenom.trim() || !cbPhone.trim() || !cbProbleme.trim()) return;
+    setCbLoading(true);
+    try {
+      await messagesApi.send({
+        nom: cbPrenom, email: "", telephone: cbPhone,
+        sujet: "Rappel domicile",
+        message: `Rappel domicile — ${cbPrenom} — ${cbPhone} — ${cbProbleme}`,
+      });
+      setCbSent(true);
+    } catch {
+      setCbError(t("repDomicile.callback.error"));
+    }
+    setCbLoading(false);
+  };
+
+  const steps = t("repDomicile.how.steps", { returnObjects: true }) as { num: string; title: string; desc: string }[];
+  const cards = t("repDomicile.repairs.cards", { returnObjects: true }) as { title: string; items: string[]; note?: string }[];
+
+  const inputStyle: React.CSSProperties = {
+    width: "100%", boxSizing: "border-box",
+    background: "#ffffff",
+    border: "1px solid rgba(0,0,0,0.18)",
+    borderRadius: "8px",
+    padding: "0.75rem 1rem",
+    color: L_TEXT,
+    fontFamily: FONT_BODY,
+    fontSize: "1rem",
+    outline: "none",
+  };
 
   return (
     <PageWrapper
-      title="Réparation à domicile — Rive-Sud de Montréal | CeLL&Ordi"
-      description="Service mobile de réparation de cellulaires et ordinateurs sur la Rive-Sud de Montréal. Intervention dans votre véhicule, ramassage ou livraison. 17 villes desservies."
+      title={t("repDomicile.pageTitle")}
+      description={t("repDomicile.metaDesc")}
+      mobileCtaSingle
     >
-
-      {/* ── Schema JSON-LD ─────────────────────────────────────────────────── */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "CeLL&Ordi — Service à domicile",
-        "telephone": "+15142375792",
-        "areaServed": VILLES.map(v => ({ "@type": "City", "name": v })),
-        "url": "https://cellordi.ca/reparation-a-domicile",
-        "description": "Service mobile de réparation de cellulaires et ordinateurs sur la Rive-Sud de Montréal.",
-      })}} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
 
       {/* ════════════════════════════════════════════════════════
-          HERO
+          SECTION 2 — HERO  (style "imprimerie" — fond gris, typo massive)
       ════════════════════════════════════════════════════════ */}
       <section style={{
-        background: `linear-gradient(160deg, ${NAVY} 0%, #0d1a30 100%)`,
-        padding: "7rem 1.5rem 5rem",
+        background: "#e8e8e8",
+        padding: "6rem 2rem 5rem",
         position: "relative",
         overflow: "hidden",
       }}>
-        {/* Background glow */}
-        <div style={{
-          position: "absolute", top: "30%", left: "50%", transform: "translate(-50%,-50%)",
-          width: "600px", height: "600px", borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(109,212,0,0.07) 0%, transparent 70%)",
+        {/* Lignes décoratives verticales (hachures) à droite */}
+        <div aria-hidden style={{
+          position: "absolute", top: 0, right: 0, bottom: 0, width: "120px",
+          backgroundImage: "repeating-linear-gradient(90deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 2px, transparent 2px, transparent 10px)",
           pointerEvents: "none",
         }} />
 
-        <div style={{ maxWidth: "760px", margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 }}>
-          {/* Badge */}
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: "0.5rem",
-            background: "rgba(109,212,0,0.1)", border: "1px solid rgba(109,212,0,0.25)",
-            borderRadius: "50px", padding: "0.3rem 1rem", marginBottom: "1.8rem",
-          }}>
-            <span style={{ width: 7, height: 7, borderRadius: "50%", background: GREEN, display: "inline-block" }} />
-            <span style={{ fontFamily: FONT_DISPLAY, fontSize: "0.75rem", color: GREEN, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-              Service mobile · Rive-Sud de Montréal
-            </span>
+        <div style={{ maxWidth: "1100px", margin: "0 auto", position: "relative", zIndex: 1, display: "flex", alignItems: "center", gap: "3rem" }} className="hero-layout">
+
+          {/* Colonne texte */}
+          <div style={{ flex: "1 1 480px", minWidth: 0 }}>
+
+            {/* Étiquette type "» HEAVY & POWERFUL" */}
+            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1.5rem" }}>
+              <span style={{ fontFamily: FONT_DISPLAY, fontSize: "0.8rem", fontWeight: 800, color: "#555", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                »{t("repDomicile.hero.badge")}
+              </span>
+              <span style={{ flex: 1, height: "1px", background: "rgba(0,0,0,0.15)" }} />
+              <span style={{ fontFamily: FONT_DISPLAY, fontSize: "0.75rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase" }}>
+                /// SERVICE MOBILE
+              </span>
+            </div>
+
+            {/* H1 — massif, uppercase, condensé */}
+            <h1 style={{
+              fontFamily: FONT_DISPLAY, fontWeight: 900,
+              fontSize: "clamp(3rem, 9vw, 7rem)",
+              color: "#0a0a0a",
+              lineHeight: 0.92,
+              letterSpacing: "-0.03em",
+              textTransform: "uppercase",
+              margin: "0 0 0.5rem",
+            }}>
+              {renderCrackedTitle(t("repDomicile.hero.title"))}
+            </h1>
+
+            {/* Barre verte signature */}
+            <div style={{ width: "80px", height: "6px", background: GREEN, margin: "1.4rem 0" }} />
+
+            <p style={{
+              fontFamily: FONT_BODY, fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
+              color: "#444", lineHeight: 1.65, margin: "0 0 2.5rem", maxWidth: "480px",
+            }}>
+              {t("repDomicile.hero.subtitle")}
+            </p>
+
+            {/* CTAs */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.8rem", alignItems: "center", marginBottom: "1.4rem" }}>
+              <a
+                href={TEL_HREF}
+                onClick={trackCall}
+                onMouseEnter={() => setHovCall(true)}
+                onMouseLeave={() => setHovCall(false)}
+                style={{
+                  ...btn(hovCall ? GREEN_GLOW : GREEN, NAVY),
+                  display: "inline-flex", alignItems: "center", gap: "0.6rem",
+                  fontSize: "1.1rem", padding: "1rem 2.2rem",
+                  borderRadius: "0px", fontWeight: 800, textDecoration: "none",
+                  letterSpacing: "0.04em", textTransform: "uppercase",
+                }}
+              >
+                <PhoneIcon /> {t("repDomicile.hero.cta_call")}
+              </a>
+              <a
+                href="#rappel"
+                onMouseEnter={() => setHovCb(true)}
+                onMouseLeave={() => setHovCb(false)}
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: "0.6rem",
+                  fontSize: "1.05rem", padding: "1rem 2rem",
+                  borderRadius: "0px", fontWeight: 800, textDecoration: "none",
+                  background: "transparent",
+                  color: "#0a0a0a",
+                  border: `2px solid ${hovCb ? "#0a0a0a" : "rgba(0,0,0,0.3)"}`,
+                  transition: "border-color 0.2s",
+                  letterSpacing: "0.04em", textTransform: "uppercase",
+                }}
+              >
+                {t("repDomicile.hero.cta_callback")}
+              </a>
+            </div>
+
+            <p style={{ fontFamily: FONT_BODY, fontSize: "0.78rem", color: "#777", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+              {t("repDomicile.hero.hours")}
+            </p>
           </div>
 
-          {/* H1 */}
-          <h1 style={{
-            fontFamily: FONT_DISPLAY, fontWeight: 900,
-            fontSize: "clamp(2.4rem, 6vw, 4rem)", color: WHITE,
-            lineHeight: 1.08, letterSpacing: "-0.02em",
-            margin: "0 0 1.2rem",
-          }}>
-            Réparation à domicile —<br />
-            <span style={{ color: GREEN }}>on se déplace chez vous</span>
-          </h1>
-
-          <p style={{
-            fontFamily: FONT_BODY, fontSize: "clamp(1rem, 2.2vw, 1.2rem)",
-            color: GRAY, lineHeight: 1.65, margin: "0 auto 2.4rem",
-            maxWidth: "580px",
-          }}>
-            Cellulaire ou ordinateur en panne ? Notre technicien intervient directement
-            dans votre véhicule, à votre porte ou récupère votre appareil.
-            Pas de déplacement requis de votre part.
-          </p>
-
-          {/* CTA */}
-          <a
-            href={TEL_HREF}
-            onClick={trackCall}
-            onMouseEnter={() => setHov(true)}
-            onMouseLeave={() => setHov(false)}
-            style={{
-              ...btn(hov ? GREEN_GLOW : GREEN, NAVY),
-              display: "inline-flex", alignItems: "center", gap: "0.6rem",
-              fontSize: "1.15rem", padding: "1rem 2.4rem",
-              borderRadius: "10px", fontWeight: 700,
-            }}
-          >
-            <PhoneIcon /> Appeler : {TEL_DISPLAY}
-          </a>
-
-          <p style={{ fontFamily: FONT_BODY, fontSize: "0.8rem", color: GRAY_DIM, marginTop: "0.9rem" }}>
-            Lun–Ven 10h–19h · Sam 11h–19h · Réponse rapide par texto
-          </p>
-
-          {/* Trust bar */}
+          {/* Image avant/après — fond blanc fondu via multiply */}
           <div style={{
-            display: "flex", flexWrap: "wrap", justifyContent: "center",
-            gap: "1.2rem 2rem", marginTop: "2.8rem",
-          }}>
-            {[
-              "17 villes desservies",
-              "Intervention le jour même",
-              "Devis sans frais",
-              "Pièces de qualité",
-            ].map(t => (
-              <div key={t} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                <CheckIcon />
-                <span style={{ fontFamily: FONT_BODY, fontSize: "0.88rem", color: GRAY }}>{t}</span>
-              </div>
-            ))}
+            flex: "0 0 auto", width: "clamp(260px, 38vw, 440px)",
+            overflow: "hidden",
+          }} className="hero-img-wrap">
+            <img
+              src="/before-after.svg"
+              alt="Réparation d'écran iPhone — avant et après"
+              style={{
+                width: "100%",
+                display: "block",
+              }}
+            />
           </div>
+
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════════
-          COMMENT ÇA MARCHE
+          SECTION 3 — COMMENT ÇA MARCHE
       ════════════════════════════════════════════════════════ */}
-      <section style={{ background: NAVY_MID, padding: "5rem 1.5rem" }}>
+      <section style={{ background: L_BG_ALT, padding: "5rem 1rem" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span style={{
-              fontFamily: FONT_DISPLAY, fontSize: "0.75rem", fontWeight: 700,
-              color: GREEN, letterSpacing: "0.12em", textTransform: "uppercase",
-            }}>Processus</span>
-            <h2 style={{
-              fontFamily: FONT_DISPLAY, fontWeight: 900,
-              fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: WHITE,
-              margin: "0.5rem 0 0", letterSpacing: "-0.01em",
-            }}>
-              Simple. Rapide. Sans déplacement.
+            <span style={{ fontFamily: FONT_DISPLAY, fontSize: "0.75rem", fontWeight: 700, color: GREEN, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+              {t("repDomicile.how.tag")}
+            </span>
+            <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: L_TEXT, margin: "0.5rem 0 0", letterSpacing: "-0.01em" }}>
+              {t("repDomicile.how.title")}
             </h2>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }} className="rad-steps">
-            {[
-              { num: "01", title: "Appelez ou réservez", desc: "Décrivez votre problème par téléphone ou texto. On évalue ensemble la meilleure option pour vous." },
-              { num: "02", title: "On vient à vous", desc: "Le technicien se déplace à votre adresse — stationnement, domicile, bureau ou lieu de travail." },
-              { num: "03", title: "Réparation effectuée", desc: "L'intervention se fait sur place, devant vous, avec les pièces appropriées. Paiement à la fin." },
-            ].map(step => (
+            {steps.map(step => (
               <div key={step.num} style={{
-                background: NAVY, border: "1px solid rgba(109,212,0,0.1)",
+                background: L_CARD, border: `1px solid ${L_BORDER}`,
                 borderRadius: "12px", padding: "1.8rem",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
               }}>
                 <div style={{
                   fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: "2.5rem",
-                  color: "rgba(109,212,0,0.18)", lineHeight: 1, marginBottom: "1rem",
+                  color: GREEN, lineHeight: 1, marginBottom: "1rem",
                   letterSpacing: "-0.04em",
                 }}>
                   {step.num}
                 </div>
-                <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.05rem", color: WHITE, margin: "0 0 0.5rem" }}>
+                <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1rem", color: "#0a0a0a", margin: "0 0 0.5rem" }}>
                   {step.title}
                 </h3>
-                <p style={{ fontFamily: FONT_BODY, fontSize: "0.88rem", color: GRAY, lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontFamily: FONT_BODY, fontSize: "0.88rem", color: "#333", lineHeight: 1.6, margin: 0 }}>
                   {step.desc}
                 </p>
               </div>
@@ -227,74 +340,52 @@ export function RepADomicile() {
       </section>
 
       {/* ════════════════════════════════════════════════════════
-          OPTIONS DE SERVICE
+          SECTION 4 — CE QU'ON RÉPARE
       ════════════════════════════════════════════════════════ */}
-      <section style={{ background: NAVY, padding: "5rem 1.5rem" }}>
+      <section style={{ background: L_BG, padding: "5rem 1rem" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <h2 style={{
-              fontFamily: FONT_DISPLAY, fontWeight: 900,
-              fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: WHITE,
-              margin: 0, letterSpacing: "-0.01em",
-            }}>
-              Trois façons de vous servir
+            <span style={{ fontFamily: FONT_DISPLAY, fontSize: "0.75rem", fontWeight: 700, color: GREEN, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+              {t("repDomicile.repairs.tag")}
+            </span>
+            <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: L_TEXT, margin: "0.5rem 0 0", letterSpacing: "-0.01em" }}>
+              {t("repDomicile.repairs.title")}
             </h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }} className="rad-options">
-            {[
-              {
-                icon: "🚗",
-                title: "Dans votre véhicule",
-                items: [
-                  "Stationnement de votre choix",
-                  "Réparation complète en ~1h",
-                  "Pas besoin de bouger",
-                  "Idéal pendant votre pause",
-                ],
-              },
-              {
-                icon: "📦",
-                title: "Ramassage et livraison",
-                items: [
-                  "On vient chercher l'appareil",
-                  "Réparation à l'atelier",
-                  "Livraison à votre adresse",
-                  "Idéal pour les réparations complexes",
-                ],
-              },
-              {
-                icon: "🏠",
-                title: "À domicile ou au bureau",
-                items: [
-                  "Intervention à votre adresse",
-                  "Votre agenda, pas le nôtre",
-                  "Réparation dans votre espace",
-                  "Famille ou équipe accompagnée",
-                ],
-              },
-            ].map(opt => (
-              <div key={opt.title} style={{
-                background: NAVY_MID, border: "1px solid rgba(109,212,0,0.12)",
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }} className="rad-cards">
+            {cards.map(card => (
+              <div key={card.title} style={{
+                background: L_CARD, border: `1px solid ${L_BORDER}`,
                 borderRadius: "12px", padding: "1.8rem",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+                display: "flex", flexDirection: "column",
               }}>
-                <div style={{ fontSize: "2rem", marginBottom: "0.9rem" }}>{opt.icon}</div>
-                <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.05rem", color: WHITE, margin: "0 0 1rem" }}>
-                  {opt.title}
+                <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.05rem", color: L_TEXT, margin: "0 0 1rem" }}>
+                  {card.title}
                 </h3>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                  {opt.items.map(item => (
+                <ul style={{ listStyle: "none", padding: 0, margin: "0 0 auto", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                  {card.items.map(item => (
                     <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.45rem" }}>
                       <CheckIcon />
-                      <span style={{ fontFamily: FONT_BODY, fontSize: "0.87rem", color: GRAY, lineHeight: 1.5 }}>{item}</span>
+                      <span style={{ fontFamily: FONT_BODY, fontSize: "0.87rem", color: L_BODY, lineHeight: 1.5 }}>{item}</span>
                     </li>
                   ))}
                 </ul>
+                {card.note && (
+                  <p style={{
+                    fontFamily: FONT_BODY, fontSize: "0.8rem", color: L_DIM,
+                    marginTop: "1.2rem", paddingTop: "1rem",
+                    borderTop: "1px solid rgba(0,0,0,0.08)",
+                    lineHeight: 1.55,
+                  }}>
+                    {card.note}
+                  </p>
+                )}
               </div>
             ))}
           </div>
 
-          {/* CTA intermédiaire */}
           <div style={{ textAlign: "center", marginTop: "3rem" }}>
             <a
               href={TEL_HREF}
@@ -302,137 +393,138 @@ export function RepADomicile() {
               style={{
                 ...btn(GREEN, NAVY),
                 display: "inline-flex", alignItems: "center", gap: "0.5rem",
-                fontSize: "1rem", padding: "0.9rem 2rem", borderRadius: "8px",
+                fontSize: "1rem", padding: "0.9rem 2rem", borderRadius: "8px", textDecoration: "none",
               }}
             >
-              <PhoneIcon /> Prendre rendez-vous
+              <PhoneIcon /> {t("repDomicile.hero.cta_call")}
             </a>
           </div>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════════
-          17 VILLES
+          SECTION 5 — ZONE DESSERVIE
       ════════════════════════════════════════════════════════ */}
-      <section style={{ background: NAVY_MID, padding: "5rem 1.5rem" }}>
-        <div style={{ maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
-          <span style={{
-            fontFamily: FONT_DISPLAY, fontSize: "0.75rem", fontWeight: 700,
-            color: GREEN, letterSpacing: "0.12em", textTransform: "uppercase",
-          }}>Zone de couverture</span>
-          <h2 style={{
-            fontFamily: FONT_DISPLAY, fontWeight: 900,
-            fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: WHITE,
-            margin: "0.5rem 0 0.6rem", letterSpacing: "-0.01em",
-          }}>
-            17 villes sur la Rive-Sud
+      <section style={{ background: L_BG_ALT, padding: "5rem 1rem" }}>
+        <div style={{ maxWidth: "680px", margin: "0 auto", textAlign: "center" }}>
+          <span style={{ fontFamily: FONT_DISPLAY, fontSize: "0.75rem", fontWeight: 700, color: GREEN, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+            {t("repDomicile.zone.tag")}
+          </span>
+          <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: L_TEXT, margin: "0.5rem 0 1rem", letterSpacing: "-0.01em" }}>
+            {t("repDomicile.zone.title")}
           </h2>
-          <p style={{ fontFamily: FONT_BODY, fontSize: "0.93rem", color: GRAY, marginBottom: "2.4rem" }}>
-            Nous intervenons dans toutes les municipalités suivantes.
-            Votre ville n'est pas dans la liste ? Appelez — on s'adapte.
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", justifyContent: "center" }}>
-            {VILLES.map(v => (
-              <span key={v} style={{
-                fontFamily: FONT_BODY, fontSize: "0.88rem", color: v === "Sainte-Catherine" ? GREEN : GRAY,
-                background: v === "Sainte-Catherine" ? "rgba(109,212,0,0.1)" : "rgba(255,255,255,0.04)",
-                border: `1px solid ${v === "Sainte-Catherine" ? "rgba(109,212,0,0.3)" : "rgba(255,255,255,0.08)"}`,
-                borderRadius: "50px", padding: "0.3rem 0.9rem",
-              }}>
-                {v}{v === "Sainte-Catherine" ? " ★" : ""}
-              </span>
-            ))}
-          </div>
-          <p style={{ fontFamily: FONT_BODY, fontSize: "0.78rem", color: GRAY_DIM, marginTop: "1.2rem" }}>
-            ★ Notre atelier principal
-          </p>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════════
-          FAQ
-      ════════════════════════════════════════════════════════ */}
-      <section style={{ background: NAVY, padding: "5rem 1.5rem" }}>
-        <div style={{ maxWidth: "680px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-            <h2 style={{
-              fontFamily: FONT_DISPLAY, fontWeight: 900,
-              fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: WHITE,
-              margin: 0, letterSpacing: "-0.01em",
-            }}>
-              Questions fréquentes
-            </h2>
-          </div>
-          {[
-            {
-              q: "Quels appareils peut-on traiter à domicile ?",
-              a: "Cellulaires (iPhone, Samsung, Pixel, etc.), tablettes, ordinateurs portables et de bureau. La majorité des interventions — remplacement d'écran, batterie, clavier, connecteur — se font sur place en moins de deux heures.",
-            },
-            {
-              q: "Y a-t-il des frais de déplacement ?",
-              a: "Non. Le déplacement est inclus dans le coût de la réparation. Un devis vous est communiqué avant tout engagement.",
-            },
-            {
-              q: "Comment se passe le paiement ?",
-              a: "Le paiement s'effectue à la fin de l'intervention, une fois le travail vérifié avec vous. Comptant, carte de crédit ou débit acceptés.",
-            },
-            {
-              q: "Est-ce qu'on peut faire le service sans rendez-vous ?",
-              a: "Appelez au (514) 237-5792 — si un technicien est disponible dans votre secteur le même jour, on organise ça directement.",
-            },
-          ].map(item => (
-            <FaqItem key={item.q} {...item} />
-          ))}
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════════
-          CTA FINAL
-      ════════════════════════════════════════════════════════ */}
-      <section style={{
-        background: `linear-gradient(160deg, rgba(109,212,0,0.09) 0%, ${NAVY_MID} 100%)`,
-        border: "1px solid rgba(109,212,0,0.15)",
-        borderLeft: "none", borderRight: "none",
-        padding: "5rem 1.5rem",
-        textAlign: "center",
-      }}>
-        <div style={{ maxWidth: "560px", margin: "0 auto" }}>
-          <h2 style={{
-            fontFamily: FONT_DISPLAY, fontWeight: 900,
-            fontSize: "clamp(1.8rem, 4vw, 2.6rem)", color: WHITE,
-            margin: "0 0 0.8rem", letterSpacing: "-0.02em",
-          }}>
-            Prêt à faire réparer votre appareil ?
-          </h2>
-          <p style={{ fontFamily: FONT_BODY, fontSize: "1rem", color: GRAY, marginBottom: "2rem", lineHeight: 1.6 }}>
-            Un appel suffit. On évalue votre situation et on planifie l'intervention au moment qui vous convient.
+          <p style={{ fontFamily: FONT_BODY, fontSize: "1rem", color: L_BODY, lineHeight: 1.65, marginBottom: "2rem" }}>
+            {t("repDomicile.zone.text")}
           </p>
           <a
             href={TEL_HREF}
             onClick={trackCall}
             style={{
               ...btn(GREEN, NAVY),
-              display: "inline-flex", alignItems: "center", gap: "0.65rem",
-              fontSize: "1.2rem", padding: "1.1rem 2.6rem",
-              borderRadius: "10px", fontWeight: 800,
+              display: "inline-flex", alignItems: "center", gap: "0.5rem",
+              fontSize: "0.95rem", padding: "0.8rem 1.8rem", borderRadius: "8px", textDecoration: "none",
             }}
           >
-            <PhoneIcon /> {TEL_DISPLAY}
+            <PhoneIcon /> {t("repDomicile.zone.cta")}
           </a>
-          <p style={{ fontFamily: FONT_BODY, fontSize: "0.8rem", color: GRAY_DIM, marginTop: "1rem" }}>
-            Ou envoyez un texto — on répond rapidement.
-          </p>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════════════
+          SECTION 6 — FORMULAIRE DE RAPPEL
+      ════════════════════════════════════════════════════════ */}
+      <section id="rappel" style={{ background: L_BG, padding: "5rem 1rem" }}>
+        <div style={{ maxWidth: "520px", margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
+            <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: L_TEXT, margin: "0 0 0.6rem", letterSpacing: "-0.01em" }}>
+              {t("repDomicile.callback.title")}
+            </h2>
+            <p style={{ fontFamily: FONT_BODY, fontSize: "0.95rem", color: L_BODY, margin: 0 }}>
+              {t("repDomicile.callback.subtitle")}
+            </p>
+          </div>
+
+          {cbSent ? (
+            <div style={{
+              background: "rgba(109,212,0,0.07)", border: "1px solid rgba(109,212,0,0.25)",
+              borderRadius: "12px", padding: "2rem", textAlign: "center",
+            }}>
+              <div style={{ fontSize: "2rem", color: GREEN, marginBottom: "0.8rem" }}>✓</div>
+              <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.1rem", color: GREEN, margin: "0 0 0.4rem" }}>
+                {t("repDomicile.callback.sent_title")}
+              </p>
+              <p style={{ fontFamily: FONT_BODY, fontSize: "0.9rem", color: L_BODY, margin: 0 }}>
+                {t("repDomicile.callback.sent_text")}
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleCallback} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+              <div>
+                <label style={{ fontFamily: FONT_BODY, fontSize: "0.85rem", color: L_BODY, display: "block", marginBottom: "0.4rem" }}>
+                  {t("repDomicile.callback.prenom")}
+                </label>
+                <input type="text" value={cbPrenom} onChange={e => setCbPrenom(e.target.value)} required style={inputStyle} />
+              </div>
+              <div>
+                <label style={{ fontFamily: FONT_BODY, fontSize: "0.85rem", color: L_BODY, display: "block", marginBottom: "0.4rem" }}>
+                  {t("repDomicile.callback.telephone")}
+                </label>
+                <input type="tel" value={cbPhone} onChange={e => setCbPhone(e.target.value)} required style={inputStyle} inputMode="tel" />
+              </div>
+              <div>
+                <label style={{ fontFamily: FONT_BODY, fontSize: "0.85rem", color: L_BODY, display: "block", marginBottom: "0.4rem" }}>
+                  {t("repDomicile.callback.probleme")}
+                </label>
+                <textarea
+                  value={cbProbleme}
+                  onChange={e => setCbProbleme(e.target.value)}
+                  required rows={3}
+                  style={{ ...inputStyle, resize: "vertical", minHeight: "80px" }}
+                  placeholder={t("repDomicile.callback.probleme_placeholder")}
+                />
+              </div>
+              {cbError && (
+                <p style={{ fontFamily: FONT_BODY, fontSize: "0.85rem", color: "#cc2200", margin: 0 }}>
+                  {cbError}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={cbLoading}
+                style={{
+                  ...btn(GREEN, NAVY),
+                  border: "none", cursor: cbLoading ? "not-allowed" : "pointer",
+                  opacity: cbLoading ? 0.7 : 1,
+                  padding: "1rem", borderRadius: "10px",
+                  fontSize: "1rem", fontWeight: 700,
+                  display: "block", width: "100%",
+                }}
+              >
+                {cbLoading ? t("repDomicile.callback.sending") : t("repDomicile.callback.submit")}
+              </button>
+            </form>
+          )}
         </div>
       </section>
 
       <style>{`
         @media (max-width: 700px) {
-          .rad-steps  { grid-template-columns: 1fr !important; }
-          .rad-options { grid-template-columns: 1fr !important; }
+          .rad-steps { grid-template-columns: 1fr !important; }
+          .rad-cards { grid-template-columns: 1fr !important; }
+          .hero-layout { flex-direction: column !important; gap: 2rem !important; }
+          .hero-img-wrap { width: 100% !important; max-width: 340px; margin: 0 auto; }
         }
-        @media (max-width: 900px) {
-          .rad-steps  { grid-template-columns: 1fr 1fr !important; }
-          .rad-options { grid-template-columns: 1fr 1fr !important; }
+        @media (min-width: 701px) and (max-width: 900px) {
+          .rad-steps { grid-template-columns: 1fr 1fr !important; }
+          .rad-cards { grid-template-columns: 1fr 1fr !important; }
+          .hero-layout { gap: 1.5rem !important; }
+        }
+        #rappel input::placeholder,
+        #rappel textarea::placeholder { color: #8a8a9a; }
+        #rappel input:focus,
+        #rappel textarea:focus {
+          border-color: rgba(109,212,0,0.6) !important;
+          box-shadow: 0 0 0 3px rgba(109,212,0,0.1);
         }
       `}</style>
     </PageWrapper>

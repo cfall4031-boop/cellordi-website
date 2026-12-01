@@ -427,5 +427,64 @@
     "text3": "Good as new.",
     "cta": "Book Now",
     "aria": "Animation — broken phone repaired"
+  },
+  "repDomicile": {
+    "pageTitle": "Mobile Phone Repair | South Shore | CeLL&Ordi",
+    "metaDesc": "We come to you on the South Shore to repair your phone, tablet or laptop in our vehicle. Pickup and delivery. Call (514) 237-5792.",
+    "hero": {
+      "badge": "Mobile service · South Shore of Montreal",
+      "title": "We repair your phone, at your place.",
+      "subtitle": "We come to you on the South Shore — repair in our vehicle, pickup or delivery. No travel required on your part.",
+      "cta_call": "Call (514) 237-5792",
+      "cta_callback": "Request a callback",
+      "hours": "Mon–Fri 10am–7pm · Sat 11am–7pm"
+    },
+    "how": {
+      "tag": "Process",
+      "title": "Simple. Fast. No travel required.",
+      "steps": [
+        { "num": "01", "title": "Call or text us", "desc": "Describe your issue by phone or text. We'll figure out the best solution together." },
+        { "num": "02", "title": "We come to you", "desc": "Repair in our vehicle at the location of your choice — home, office or parking lot." },
+        { "num": "03", "title": "Pay when it's done", "desc": "We leave — you stay. Payment by cash, card or debit. No surprises." }
+      ]
+    },
+    "repairs": {
+      "tag": "What we repair",
+      "title": "Phones, tablets and laptops",
+      "cards": [
+        {
+          "title": "Phones",
+          "items": ["Screen replacement", "Battery", "Charging port", "Camera", "Speaker"]
+        },
+        {
+          "title": "Tablets",
+          "items": ["Screen replacement", "Battery", "Charging port"]
+        },
+        {
+          "title": "Laptops",
+          "items": ["Screen replacement", "Battery", "Keyboard", "SSD / RAM"],
+          "note": "Laptops are repaired at our workshop. We pick up your device and deliver it once repaired."
+        }
+      ]
+    },
+    "zone": {
+      "tag": "Service area",
+      "title": "All of the South Shore",
+      "text": "We travel to all municipalities on the South Shore of Montreal. Contact us to check if your area is covered.",
+      "cta": "Call to check"
+    },
+    "callback": {
+      "title": "Request a callback",
+      "subtitle": "Leave your info — we'll call you back as soon as possible.",
+      "prenom": "First name",
+      "telephone": "Phone number",
+      "probleme": "Device and issue",
+      "probleme_placeholder": "e.g. iPhone 14, cracked screen",
+      "submit": "Send",
+      "sending": "Sending...",
+      "sent_title": "Request received!",
+      "sent_text": "We'll call you back as soon as possible.",
+      "error": "Error sending your request. Please try again."
+    }
   }
 }

@@ -427,5 +427,64 @@
     "text3": "Comme neuf.",
     "cta": "Prendre RDV",
     "aria": "Animation — téléphone cassé et réparé"
+  },
+  "repDomicile": {
+    "pageTitle": "Réparation de cellulaire à domicile | Rive-Sud | CeLL&Ordi",
+    "metaDesc": "On se déplace sur la Rive-Sud pour réparer votre cellulaire, tablette ou portable dans notre véhicule. Ramassage et livraison. Appelez le (514) 237-5792.",
+    "hero": {
+      "badge": "Service mobile · Rive-Sud de Montréal",
+      "title": "On répare votre cellulaire, chez vous.",
+      "subtitle": "On se déplace sur la Rive-Sud — réparation dans notre véhicule, ramassage ou livraison. Pas de déplacement requis de votre part.",
+      "cta_call": "Appeler (514) 237-5792",
+      "cta_callback": "Être rappelé",
+      "hours": "Lun–Ven 10h–19h · Sam 11h–19h"
+    },
+    "how": {
+      "tag": "Processus",
+      "title": "Simple. Rapide. Sans déplacement.",
+      "steps": [
+        { "num": "01", "title": "Appelez ou envoyez un message", "desc": "Décrivez votre problème par téléphone ou texto. On évalue ensemble la meilleure option pour vous." },
+        { "num": "02", "title": "On se déplace chez vous", "desc": "Réparation dans notre véhicule à l'adresse de votre choix — domicile, bureau ou stationnement." },
+        { "num": "03", "title": "Paiement une fois le travail terminé", "desc": "On repart — vous restez. Paiement comptant, carte ou débit. Pas de surprises." }
+      ]
+    },
+    "repairs": {
+      "tag": "Ce qu'on répare",
+      "title": "Cellulaires, tablettes et portables",
+      "cards": [
+        {
+          "title": "Cellulaires",
+          "items": ["Remplacement d'écran", "Batterie", "Connecteur de charge", "Caméra", "Haut-parleur"]
+        },
+        {
+          "title": "Tablettes",
+          "items": ["Remplacement d'écran", "Batterie", "Connecteur de charge"]
+        },
+        {
+          "title": "Ordinateurs portables",
+          "items": ["Remplacement d'écran", "Batterie", "Clavier", "SSD / RAM"],
+          "note": "Les portables sont réparés à notre atelier. On vient chercher votre appareil et on le livre une fois réparé."
+        }
+      ]
+    },
+    "zone": {
+      "tag": "Zone desservie",
+      "title": "Toute la Rive-Sud",
+      "text": "Nous nous déplaçons dans toutes les municipalités de la Rive-Sud de Montréal. Contactez-nous pour vérifier si votre secteur est couvert.",
+      "cta": "Appeler pour vérifier"
+    },
+    "callback": {
+      "title": "Être rappelé",
+      "subtitle": "Laissez vos coordonnées — on vous rappelle dans les plus brefs délais.",
+      "prenom": "Prénom",
+      "telephone": "Numéro de téléphone",
+      "probleme": "Appareil et problème",
+      "probleme_placeholder": "Ex. : iPhone 14, écran fissuré",
+      "submit": "Envoyer",
+      "sending": "Envoi en cours...",
+      "sent_title": "Demande reçue !",
+      "sent_text": "On vous rappelle dès que possible.",
+      "error": "Erreur lors de l'envoi. Veuillez réessayer."
+    }
   }
 }

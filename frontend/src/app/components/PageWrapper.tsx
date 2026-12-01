@@ -9,9 +9,10 @@ interface PageWrapperProps {
   children: React.ReactNode;
   title?: string;
   description?: string;
+  mobileCtaSingle?: boolean;
 }
 
-export function PageWrapper({ children, title, description }: PageWrapperProps) {
+export function PageWrapper({ children, title, description, mobileCtaSingle }: PageWrapperProps) {
   useEffect(() => {
     if (title) document.title = title;
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -37,8 +38,8 @@ export function PageWrapper({ children, title, description }: PageWrapperProps) 
 
       {/* Mobile sticky CTA bar */}
       <div className="mobile-cta-bar">
-        <a href="tel:5142375792" className="cta-call">Appeler</a>
-        <a href="/#rendezvous" className="cta-rdv">Prendre rendez-vous</a>
+        <a href="tel:5142375792" className="cta-call" style={mobileCtaSingle ? { flex: "1 1 100%" } : undefined}>Appeler</a>
+        {!mobileCtaSingle && <a href="/#rendezvous" className="cta-rdv">Prendre rendez-vous</a>}
       </div>
 
       <style>{`
