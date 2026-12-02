@@ -282,7 +282,7 @@
       "phone_title": "Phone",
       "email_title": "Email",
       "hours_title": "Hours",
-      "hours": ["Mon–Fri: 10am–7pm", "Saturday: 11am–7pm", "Sunday: Closed"]
+      "hours": ["Mon–Fri: 10am–7pm", "Saturday: 11am–6pm", "Sunday: Closed"]
     },
     "form": {
       "name": "Full name *",
