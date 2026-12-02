@@ -49,6 +49,11 @@
         "desc": "Installation OS, configuration réseau, antivirus, sauvegarde automatique.",
         "items": ["Install. Windows / macOS", "Réseau & WiFi sécurisé", "Antivirus entreprise", "Sauvegarde cloud"]
       },
+      "domicile": {
+        "title": "Réparation à domicile",
+        "desc": "On se déplace sur la Rive-Sud : réparation dans notre véhicule, ramassage ou livraison.",
+        "items": ["Réparation sur place", "Ramassage et livraison", "Rive-Sud de Montréal", "Sans vous déplacer"]
+      },
       "forfait": {
         "title": "Forfaits Cellulaires",
         "desc": "Trouvez le meilleur forfait cellulaire au Québec. On compare les offres et on active sur place.",

@@ -49,6 +49,11 @@
         "desc": "OS installation, network setup, antivirus, automatic backup.",
         "items": ["Windows / macOS install", "Secure network & WiFi", "Enterprise antivirus", "Cloud backup"]
       },
+      "domicile": {
+        "title": "At-Home Repair",
+        "desc": "We come to you on the South Shore: repair in our vehicle, pickup or delivery.",
+        "items": ["On-site repair", "Pickup & delivery", "Montreal South Shore", "No need to travel"]
+      },
       "forfait": {
         "title": "Cell Phone Plans",
         "desc": "Find the best cell phone plan in Quebec. We compare offers and activate on the spot.",

@@ -38,10 +38,19 @@ const IconArrow = () => (
   </svg>
 );
 
-const SERVICE_SLUGS = [
+const IconHome = () => (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 10.5L12 3l9 7.5"/>
+    <path d="M5 9.5V21h14V9.5"/>
+    <rect x="10" y="13" width="4" height="6" rx="0.5" strokeOpacity="0.5"/>
+  </svg>
+);
+
+const SERVICE_SLUGS: { slug: string; Icon: () => React.ReactElement; href?: string }[] = [
   { slug: "cellulaires", Icon: IconPhone },
   { slug: "ordinateurs", Icon: IconLaptop },
   { slug: "informatique", Icon: IconShield },
+  { slug: "domicile", Icon: IconHome, href: "/reparation-a-domicile" },
 ];
 
 export function Services() {
@@ -67,10 +76,10 @@ export function Services() {
 
         {/* Liste éditoriale numérotée — mobile uniquement */}
         <div className="services-mobile-list" style={{ display: "none" }}>
-          {SERVICE_SLUGS.map(({ slug }, i) => (
+          {SERVICE_SLUGS.map(({ slug, href }, i) => (
             <a
               key={slug}
-              href={`/services/${slug}`}
+              href={href ?? `/services/${slug}`}
               className="services-mobile-item"
               style={{ display: "flex" }}
             >
@@ -85,12 +94,12 @@ export function Services() {
         </div>
 
         <div className="services-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1.5rem" }}>
-          {SERVICE_SLUGS.map(({ slug, Icon }, i) => {
+          {SERVICE_SLUGS.map(({ slug, Icon, href }, i) => {
             const items = t(`services.items.${slug}.items`, { returnObjects: true }) as string[];
             return (
               <FadeUp key={slug} delay={i * 0.08}>
                 <a
-                  href={`/services/${slug}`}
+                  href={href ?? `/services/${slug}`}
                   style={{ textDecoration: "none", display: "block", height: "100%" }}
                 >
                   <GlowCard
