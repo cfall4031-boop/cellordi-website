@@ -507,6 +507,26 @@ export function RepADomicile() {
         </div>
       </section>
 
+      {/* Disclaimer Google Ads — atelier indépendant */}
+      <div style={{
+        background: "#f0f0f0",
+        borderTop: "1px solid rgba(0,0,0,0.08)",
+        padding: "1rem 2rem",
+        textAlign: "center",
+      }}>
+        <p style={{
+          fontFamily: FONT_BODY,
+          fontSize: "0.78rem",
+          color: "#777",
+          margin: 0,
+          maxWidth: "800px",
+          marginInline: "auto",
+          lineHeight: 1.5,
+        }}>
+          CeLL&amp;Ordi est un atelier de réparation indépendant. Nous ne sommes affiliés à aucune marque (Apple, Samsung, Google, Microsoft, etc.). Toutes les marques mentionnées sur ce site sont la propriété de leurs détenteurs respectifs.
+        </p>
+      </div>
+
       <style>{`
         @media (max-width: 700px) {
           .rad-steps { grid-template-columns: 1fr !important; }

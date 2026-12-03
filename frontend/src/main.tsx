@@ -32,6 +32,7 @@ function AnimatedRoutes() {
         <Route path="/blog" element={<BlogListing />} />
         <Route path="/blog/:slug" element={<BlogArticle />} />
         <Route path="/reparation-a-domicile" element={<RepADomicile />} />
+        <Route path="/reparation/domicile" element={<RepADomicile />} />
         <Route path="/mon-cell-care" element={<PortailCellCare />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/*" element={<Admin />} />
