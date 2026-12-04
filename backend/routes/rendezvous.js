@@ -45,7 +45,9 @@ router.post("/", (req, res) => {
   const rdvResult = db.prepare(`
     INSERT INTO rendezvous (client_id, prenom, nom, email, telephone, type_appareil, date_rdv, heure, description)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(clientId, prenom, nom, email || null, telephone || null, type_appareil, date_rdv, heure || null, description || null);
+  `).run(clientId, prenom, nom, email || "", telephone || null, type_appareil, date_rdv, heure || null, description || null);
+  // rendezvous.email est NOT NULL en base : on stocke "" quand le client n'a pas donné d'email
+  // (sinon l'INSERT plante et le serveur renvoie "Erreur interne du serveur").
 
   const rdvId = rdvResult.lastInsertRowid;
 
