@@ -68,15 +68,6 @@ export function Hero() {
         overflow: "hidden",
       }}
     >
-      {/* Image de fond plein écran */}
-      <div style={{
-        position: "absolute", inset: 0,
-        backgroundImage: "url('/hero-crack.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center center",
-        backgroundRepeat: "no-repeat",
-        zIndex: 0,
-      }} />
       {/* Fondu bas vers le reste du site */}
       <div style={{
         position: "absolute", inset: 0,
