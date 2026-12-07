@@ -185,6 +185,18 @@ mkdirSync(join(DIST, "blog"), { recursive: true });
 writeFileSync(join(DIST, "blog", "index.html"), blogHtml, "utf-8");
 console.log(`✅ Pré-rendu : /blog`);
 
+// ── Page magasin ──────────────────────────────────────────────────────────────
+const magasinTitle = "Magasin CeLL&Ordi — Cellulaires reconditionnés et ordinateurs usagés | Sainte-Catherine";
+const magasinDesc  = "Cellulaires reconditionnés, ordinateurs usagés, chargeurs et câbles à Sainte-Catherine. En magasin ou livré à Brossard, Saint-Lambert, Saint-Hubert, Saint-Jean-sur-Richelieu et environs.";
+const magasinExtra = `
+  <!-- SEO pré-rendu — /magasin -->
+  <meta property="og:type"      content="website">
+  <meta property="og:site_name" content="${SITE_NAME}">${LOCAL_BUSINESS_LD}`;
+const magasinHtml = injectMeta(template, magasinTitle, magasinDesc, `${BASE_URL}/magasin`, magasinExtra);
+mkdirSync(join(DIST, "magasin"), { recursive: true });
+writeFileSync(join(DIST, "magasin", "index.html"), magasinHtml, "utf-8");
+console.log(`✅ Pré-rendu : /magasin`);
+
 // ── Page d'accueil — injecter JSON-LD LocalBusiness ──────────────────────────
 const homeHtml = readFileSync(templatePath, "utf-8");
 const homeWithLD = homeHtml.replace("</head>", `${LOCAL_BUSINESS_LD}\n</head>`);

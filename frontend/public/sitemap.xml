@@ -9,6 +9,14 @@
     <lastmod>2026-10-01</lastmod>
   </url>
 
+  <!-- Magasin -->
+  <url>
+    <loc>https://cellordi.ca/magasin</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+
   <!-- Services -->
   <url>
     <loc>https://cellordi.ca/services/cellulaires</loc>
